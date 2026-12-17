@@ -1,0 +1,32 @@
+DartOryx – model v16 a lupa v3 na tvojom PC
+
+ČO TO UROBÍ
+  1) Model v16: pokračuje z v15 (ten, čo je teraz v appke) a doladí ho na novej sade zápasov
+     (2 268 fotiek, 4 262 hrotov – všetko staré + nové legy vrátane triplevan).
+     Aby NEZABUDOL, čo v15 vie:
+       • trénuje zároveň na všetkých starých sadách (tesne, stare_v3, dartpose6 …), každá má rovnaký podiel,
+       • malý krok učenia (5e-5),
+       • nový model sa uloží LEN ak je celkovo lepší A žiadna sada neklesne o viac ako 0,02 oproti v15.
+         Inak ostáva v15 a nič sa nepokazí.
+       • kontrolné fotky sú celé hry, ktoré model nikdy nevidel pri tréningu.
+  2) Lupa v3: doladí lupu v1 na výrezy 50–90 mm (appka používa 70 mm) z fotiek v plnom rozlíšení,
+     tesné hroty (do 10 mm od iného) majú 3× viac výrezov. Uloží sa LEN ak je na odložených hrách
+     lepšia ako lupa1.
+
+POSTUP
+  1. Rozbaľ VŠETKY zipy balíka v16 do priečinka NAD dartoryx_trening_v13 (napr. C:\),
+     aby sa súbory dostali do C:\dartoryx_trening_v13 (prepísať: Áno pre všetky).
+     Po rozbalení musí byť v dartoryx_trening_v13: trenuj_v16.ps1, novy\zapasy_2026-12-17\, novy\lupa3\,
+     modely\v15.pt, modely\lupa1.pt a tvoje staré data\moje\tesne, data\moje\stare_v3, data\hroty\dartpose6.
+  2. V dartoryx_trening_v13: Shift + pravý klik → „Otvoriť okno PowerShell tu“.
+  3. Spusti:
+       powershell -ExecutionPolicy Bypass -File .\trenuj_v16.ps1
+     Stará sada zápasov sa len presunie do data\vyradene (nič sa nemaže).
+
+  Len jedno z dvoch:   .\trenuj_v16.ps1 -Co model      alebo      .\trenuj_v16.ps1 -Co lupa
+  Karta hlási „out of memory“:   .\trenuj_v16.ps1 -Davka 4
+
+ČAS (odhad, grafická karta): model v16 ~1–2 h, lupa v3 ~30–60 min.
+
+NA KONCI pošli jeden zip s tým, čo skript vypíše (modely\ms *v16*, modely\lupa3, oba logy).
+Pred nasadením ich porovnám s v15 a lupa1 na hrách, ktoré žiadny model nevidel.
