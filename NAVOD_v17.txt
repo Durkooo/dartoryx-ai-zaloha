@@ -1,0 +1,24 @@
+DartOryx – model v17 (lepší na cudzích terčoch)
+
+ČO SA ZMENILO OPROTI v16
+  • Zápasy sa rozdelia podľa terča: tvoj terč (zapasy_ja) a dva cudzie (cudzi_a, cudzi_b).
+    Každý terč má v tréningu rovnaký podiel → cudzie terče sa ukazujú oveľa častejšie než doteraz
+    (predtým tvoj terč tvoril 72 % zápasov).
+  • Každý terč sa meria zvlášť. Nový model sa uloží len ak je celkovo lepší A žiadny terč neklesne
+    (tolerancia podľa počtu kontrolných hrotov). Inak ostáva v15.
+  • Silnejšie úpravy fotiek pri tréningu: iné vyváženie bielej, horšia kamera, rozmazanie pohybom.
+  • Oprava chyby: na Windows sa časť nastavení tréningu (šírka cieľa, posun 3×3) nedostala do procesov,
+    ktoré pripravujú fotky. Odteraz sa používajú správne.
+  • Nič sa nesťahuje zo servera – používajú sa fotky, ktoré už máš z balíka v16.
+
+POSTUP
+  1. Rozbaľ zip balíka v17 do priečinka dartoryx_trening_v13 (prepísať: Áno pre všetky).
+     Súbory z priečinka kod v zipe musia skončiť v dartoryx_trening_v13\kod.
+  2. V dartoryx_trening_v13: Shift + pravý klik → „Otvoriť okno PowerShell tu“.
+  3. Spusti:
+       powershell -ExecutionPolicy Bypass -File .\trenuj_v17.ps1
+     Pri „out of memory“:   .\trenuj_v17.ps1 -Davka 4
+
+ČAS (odhad, grafická karta): ~1,5–2,5 h.
+
+NA KONCI pošli log trening_v17_*.log (a ak vznikol, aj priečinok modely\ms).
